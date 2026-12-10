@@ -1,186 +1,146 @@
-# 💼 JobTrack — Job Application & Career Management Platform
 
-<p align="center">
-  <strong>Track. Improve. Prepare. Get Hired.</strong>
-</p>
+<div align="center">
 
-<p align="center">
-  A modern full-stack career management platform designed to help job seekers organize applications, analyze resumes, improve skills, prepare for interviews, and monitor their career progress — all from one dashboard.
-</p>
+# 🚀 JOBTRACK
 
----
+### Your Career. Your Journey. Your Next Opportunity.
 
-## 🌟 Overview
+**An intelligent job application management platform built with MERN Stack.**
 
-**JobTrack** is a full-stack job application tracking and career management platform built with the MERN ecosystem.
+[![Stars](https://img.shields.io/github/stars/pravinraj2007/JOB-APPLICATION-TRACKER?style=for-the-badge&color=yellow)](https://github.com/pravinraj2007/JOB-APPLICATION-TRACKER/stargazers)
+[![Forks](https://img.shields.io/github/forks/pravinraj2007/JOB-APPLICATION-TRACKER?style=for-the-badge)](https://github.com/pravinraj2007/JOB-APPLICATION-TRACKER/network/members)
+[![Issues](https://img.shields.io/github/issues/pravinraj2007/JOB-APPLICATION-TRACKER?style=for-the-badge&color=red)](https://github.com/pravinraj2007/JOB-APPLICATION-TRACKER/issues)
+[![License](https://img.shields.io/badge/License-MIT-blue?style=for-the-badge)](LICENSE)
 
-Instead of using spreadsheets, notes, bookmarks, and multiple tools to manage a job search, JobTrack brings everything into one centralized platform.
+[⭐ Star this Repository](https://github.com/pravinraj2007/JOB-APPLICATION-TRACKER)
+· [🐛 Report Bug](https://github.com/pravinraj2007/JOB-APPLICATION-TRACKER/issues)
+· [💡 Request Feature](https://github.com/pravinraj2007/JOB-APPLICATION-TRACKER/issues)
 
-From tracking applications to checking ATS compatibility and preparing for interviews, JobTrack provides a complete workspace for managing the job-search journey.
-
----
-
-## ✨ Key Features
-
-### 📊 Career Dashboard
-
-Get a complete overview of your job search activity.
-
-- Total applications
-- Active applications
-- Interviews
-- Job offers
-- Saved jobs
-- Resume ATS score
-- Recommended jobs
-- Skill match percentage
-- Application analytics
-- Upcoming deadlines
-- Career roadmap
-- Interview progress
-- Profile completion
-- Career readiness
+</div>
 
 ---
 
-### 💼 Job Application Tracker
+## 💎 Overview
 
-Manage your entire application pipeline from one place.
+JobTrack is a career management platform designed to help job seekers organize their applications, monitor recruitment progress, and prepare for professional opportunities.
 
-- Add new job applications
-- Edit application details
-- Delete applications
-- Track application status
-- Organize applications through a workflow
-- Monitor application progress
-- Keep important job information centralized
+Instead of managing applications across spreadsheets and scattered notes, JobTrack provides a centralized workspace for your job search journey.
 
----
+## ✨ Features
 
-### 🔖 Saved Jobs
+| Feature | Description |
+|---|---|
+| 📊 Dashboard | Monitor your job search progress |
+| 💼 Job Tracking | Organize and manage applications |
+| 📄 Resume Builder | Create and manage professional resumes |
+| 🎯 ATS Checker | Evaluate resumes against ATS-related criteria |
+| 🎤 Interview Preparation | Prepare for technical and HR interviews |
+| 📈 Career Management | Keep your recruitment journey organized |
 
-Save interesting opportunities and access them later.
+## 🛠️ Tech Stack
 
-- Bookmark jobs
-- Maintain a personal job shortlist
-- Quickly access saved opportunities
+<div align="center">
 
----
+![MongoDB](https://img.shields.io/badge/MongoDB-47A248?style=for-the-badge&logo=mongodb&logoColor=white)
+![Express](https://img.shields.io/badge/Express.js-000000?style=for-the-badge&logo=express&logoColor=white)
+![React](https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)
+![Node.js](https://img.shields.io/badge/Node.js-339933?style=for-the-badge&logo=nodedotjs&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
 
-### 📄 Resume Builder
+</div>
 
-Create and manage a professional resume.
+## 📸 Preview
 
-- Resume creation
-- Live preview
-- Structured resume sections
-- Easy editing
-- Resume management
+> Add actual screenshots of your application here.
 
----
+<div align="center">
 
-### 🎯 ATS Resume Checker
+<!-- Replace these paths with actual screenshot files -->
 
-Analyze your resume for Applicant Tracking System compatibility.
+<img src="docs/images/dashboard.png" width="90%" alt="JobTrack Dashboard"/>
 
-- ATS score
-- Resume analysis
-- Improvement suggestions
-- Skill matching
-- Resume optimization guidance
+**Dashboard — Your career progress at a glance**
 
----
+</div>
 
-### 🤖 AI Enhancement
+## 🚀 Getting Started
 
-Improve career-related content using intelligent enhancement features.
-
-- Content improvement
-- Resume enhancement
-- Career-focused suggestions
-- Local/demo enhancement logic
-
-> The current version includes demo-first AI functionality and does not require an external AI API key.
-
----
-
-### 🧠 Skills & Skill Gap Analysis
-
-Understand your current skills and identify areas for improvement.
-
-- Skill analysis
-- Skill matching
-- Skill gap identification
-- Career improvement guidance
-
----
-
-### 🎤 Interview Preparation
-
-Prepare for interviews with dedicated interview preparation features.
-
-- Interview preparation
-- Progress tracking
-- Career guidance
-- Interview-focused resources
-
----
-
-### 📈 Job Comparison
-
-Compare different job opportunities to help organize your decision-making.
-
----
-
-### 🔔 Job Alerts
-
-Keep track of important job-related notifications and opportunities.
-
----
-
-### ✉️ Career Tools
-
-JobTrack also includes additional career productivity tools:
-
-- Cover Letter Generator
-- Email Generator
-- Resume Match
-- ATS Tools
-- Career Roadmap
-- Recommendations
-- Profile & Settings
-
----
-
-# 🛠️ Tech Stack
-
-## Frontend
-
-- React.js
-- Vite
-- React Router
-- Recharts
-- Lucide React
-- JavaScript
-- HTML5
-- CSS3
-
-## Backend
+### Prerequisites
 
 - Node.js
-- Express.js
-
-## Authentication
-
-- JWT-style authentication flow
-- Local storage based session handling
-- Demo authentication
-
-## Development
-
 - npm
+- MongoDB
 - Git
-- GitHub
-- VS Code
 
----
+### Installation
+
+**1. Clone the repository**
+
+```bash
+git clone https://github.com/pravinraj2007/JOB-APPLICATION-TRACKER.git
+```
+
+**2. Navigate to the project**
+
+```bash
+cd JOB-APPLICATION-TRACKER
+```
+
+**3. Install dependencies**
+
+```bash
+npm install
+```
+
+> If your frontend and backend have separate package.json files, install dependencies in each directory.
+
+**4. Configure environment variables**
+
+Create the appropriate `.env` file and configure your MongoDB connection string and other required credentials.
+
+**5. Start the application**
+
+Use the development commands specified in your frontend and backend package.json files.
+
+## 🗺️ Roadmap
+
+- [ ] Improve mobile responsiveness
+- [ ] Add interview date reminders
+- [ ] Add job application search and filtering
+- [ ] Improve application management UI
+- [ ] Explore AI-powered job matching
+- [ ] Enhance career analytics
+
+## 🤝 Contributing
+
+Contributions, suggestions, and bug reports are welcome!
+
+1. Fork the repository
+2. Create a feature branch
+3. Make your changes
+4. Commit your changes
+5. Open a Pull Request
+
+For bugs or feature requests, visit the [Issues](https://github.com/pravinraj2007/JOB-APPLICATION-TRACKER/issues) section.
+
+## 📜 License
+
+This project is licensed under the MIT License.
+
+See the [LICENSE](LICENSE) file for details.
+
+## ⭐ Support
+
+If you find JobTrack useful, please consider giving it a star!
+
+It helps the project reach more developers and encourages further improvements.
+
+<div align="center">
+
+### Built with ❤️ for Every Job Seeker
+
+**Your next opportunity starts here.**
+
+[⭐ STAR JOBTRACK ⭐](https://github.com/pravinraj2007/JOB-APPLICATION-TRACKER)
+
+</div>
