@@ -16,7 +16,7 @@
   "devDependencies": {
     "concurrently": "^9.1.2"
   },
-  "description": "JobTrack is a complete job search and career management platform built with React, Vite, Express, and a demo-first architecture. It works without external AI keys or MongoDB and includes a ready-to-use demo mode for local development.",
+  "description": "A job search and career management platform for tracking applications, building resumes, preparing for interviews, and reviewing ATS-style keyword matches.",
   "main": "api.js",
   "dependencies": {
     "accepts": "^1.3.8",
@@ -222,8 +222,20 @@
     "yargs": "^17.7.2",
     "yargs-parser": "^21.1.1"
   },
-  "keywords": [],
+  "keywords": [
+    "job-tracker",
+    "job-application-tracker",
+    "career-management",
+    "react",
+    "vite",
+    "nodejs",
+    "express",
+    "mongodb",
+    "resume-builder",
+    "interview-preparation",
+    "ats-resume-analysis"
+  ],
   "author": "",
-  "license": "ISC",
+  "license": "MIT",
   "type": "commonjs"
 }
