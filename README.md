@@ -1,379 +1,184 @@
-
 <div align="center">
 
-<img src="https://capsule-render.vercel.app/api?type=waving&height=300&color=0:050510,35:1E1B4B,70:6D28D9,100:0891B2&text=JOBTRACK&fontSize=90&fontColor=FFFFFF&fontAlignY=38&desc=YOUR%20CAREER.%20YOUR%20JOURNEY.%20YOUR%20NEXT%20OPPORTUNITY.&descSize=17&descAlignY=60&animation=fadeIn&stroke=8B5CF6&strokeWidth=1" width="100%"/>
+# JobTrack
 
-<img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=700&size=21&duration=2500&pause=900&color=A78BFA&center=true&vCenter=true&width=800&lines=YOUR+CAREER+DESERVES+A+BETTER+WORKSPACE;TRACK+APPLICATIONS+WITH+CONFIDENCE;ORGANIZE+YOUR+JOB+SEARCH+JOURNEY;YOUR+NEXT+OPPORTUNITY+STARTS+HERE" alt="JobTrack animated tagline"/>
+### Your job search, organized in one workspace.
 
-<br/>
+A career management application for tracking job applications, preparing for interviews, building resumes, and reviewing resume-to-job-description matches.
 
-<p>
-  <b>A powerful career management platform built with the MERN Stack.</b>
-</p>
+[![Stars](https://img.shields.io/github/stars/pravinraj2007/JOB-APPLICATION-TRACKER?style=for-the-badge&logo=github&color=yellow)](https://github.com/pravinraj2007/JOB-APPLICATION-TRACKER/stargazers)
+[![Forks](https://img.shields.io/github/forks/pravinraj2007/JOB-APPLICATION-TRACKER?style=for-the-badge&logo=github)](https://github.com/pravinraj2007/JOB-APPLICATION-TRACKER/network/members)
+[![Issues](https://img.shields.io/github/issues/pravinraj2007/JOB-APPLICATION-TRACKER?style=for-the-badge)](https://github.com/pravinraj2007/JOB-APPLICATION-TRACKER/issues)
+[![License](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)](LICENSE)
 
-<p>
-  <i>One workspace. Every application. A clearer path to your future.</i>
-</p>
+**React · Vite · Express · MongoDB**
 
-<br/>
-
-<a href="https://github.com/pravinraj2007/JOB-APPLICATION-TRACKER">
-<img src="https://img.shields.io/badge/EXPLORE%20JOBTRACK-7C3AED?style=for-the-badge&logo=github&logoColor=white"/>
-</a>
-<a href="https://github.com/pravinraj2007/JOB-APPLICATION-TRACKER/issues">
-<img src="https://img.shields.io/badge/CONTRIBUTE-0891B2?style=for-the-badge&logo=git&logoColor=white"/>
-</a>
-<a href="https://github.com/pravinraj2007/JOB-APPLICATION-TRACKER/stargazers">
-<img src="https://img.shields.io/badge/GIVE%20A%20STAR-F59E0B?style=for-the-badge&logo=github&logoColor=white"/>
-</a>
-
-<br/><br/>
-
-<a href="https://github.com/pravinraj2007/JOB-APPLICATION-TRACKER/stargazers">
-<img src="https://img.shields.io/github/stars/pravinraj2007/JOB-APPLICATION-TRACKER?style=for-the-badge&logo=github&label=STARS&color=F59E0B"/>
-</a>
-<a href="https://github.com/pravinraj2007/JOB-APPLICATION-TRACKER/network/members">
-<img src="https://img.shields.io/github/forks/pravinraj2007/JOB-APPLICATION-TRACKER?style=for-the-badge&logo=github&label=FORKS&color=8B5CF6"/>
-</a>
-<a href="https://github.com/pravinraj2007/JOB-APPLICATION-TRACKER/issues">
-<img src="https://img.shields.io/github/issues/pravinraj2007/JOB-APPLICATION-TRACKER?style=for-the-badge&logo=github&label=ISSUES&color=EF4444"/>
-</a>
-<a href="LICENSE">
-<img src="https://img.shields.io/badge/LICENSE-MIT-10B981?style=for-the-badge"/>
-</a>
-
-<br/><br/>
-
-<img src="https://img.shields.io/badge/BUILT%20WITH-MERN%20STACK-6366F1?style=flat-square"/>
-<img src="https://img.shields.io/badge/STATUS-OPEN%20SOURCE-10B981?style=flat-square"/>
-<img src="https://img.shields.io/badge/FOCUS-CAREER%20MANAGEMENT-0891B2?style=flat-square"/>
+[Explore the repository](https://github.com/pravinraj2007/JOB-APPLICATION-TRACKER) · [Report a bug](https://github.com/pravinraj2007/JOB-APPLICATION-TRACKER/issues/new) · [Request a feature](https://github.com/pravinraj2007/JOB-APPLICATION-TRACKER/issues/new)
 
 </div>
 
 ---
 
-<div align="center">
-
-# ✦ REDEFINE YOUR JOB SEARCH ✦
-
-### Your opportunities. Your progress. Your future.
-
-</div>
-
-Searching for a job shouldn't mean managing endless spreadsheets, scattered notes, and forgotten interview dates.
-
-**JOBTRACK** is designed to bring your recruitment journey into one organized workspace.
-
-Track opportunities, manage applications, prepare for interviews, and keep your career journey moving forward.
-
-> Your dream job is an opportunity. Your progress is a journey. JOBTRACK helps you organize both.
-
----
-
-<div align="center">
-
-# ◈ THE JOBTRACK EXPERIENCE ◈
-
-<img src="https://placehold.co/1200x600/080812/8B5CF6?text=JOBTRACK%0APREMIUM+CAREER+MANAGEMENT+PLATFORM&font=montserrat" width="100%" alt="JobTrack Preview Banner"/>
-
-<br/>
-
-<sub>Temporary branding preview. Replace with an actual dashboard screenshot when available.</sub>
-
-</div>
-
----
-
-<div align="center">
-
-# ⚡ BUILT FOR YOUR CAREER
-
-### Powerful tools. Organized opportunities. Better workflow.
-
-</div>
-
-<table>
-<tr>
-<td width="50%">
-
-<div align="center">
-
-## 📊
-
-### SMART DASHBOARD
-
-</div>
-
-Keep your job search progress organized with a centralized dashboard.
-
-</td>
-<td width="50%">
-
-<div align="center">
-
-## 💼
-
-### APPLICATION TRACKING
-
-</div>
-
-Manage job applications and organize your recruitment journey.
-
-</td>
-</tr>
-
-<tr>
-<td width="50%">
-
-<div align="center">
-
-## 📄
-
-### RESUME MANAGEMENT
-
-</div>
-
-Create and manage professional resumes for your career opportunities.
-
-</td>
-<td width="50%">
-
-<div align="center">
-
-## 🎯
-
-### ATS RESUME CHECKER
-
-</div>
-
-Evaluate resumes against ATS-related criteria and identify potential improvements.
-
-</td>
-</tr>
-
-<tr>
-<td width="50%">
-
-<div align="center">
-
-## 🎤
-
-### INTERVIEW PREPARATION
-
-</div>
-
-Prepare for technical and HR interviews with a structured approach.
-
-</td>
-<td width="50%">
-
-<div align="center">
-
-## 📈
-
-### CAREER MANAGEMENT
-
-</div>
-
-Keep your opportunities, applications, and recruitment journey organized.
-
-</td>
-</tr>
-</table>
-
----
-
-<div align="center">
-
-# 🧬 POWERED BY THE MERN STACK
-
-### Modern technologies behind a modern career platform.
-
-<img src="https://skillicons.dev/icons?i=mongodb,express,react,nodejs,js,git,github&theme=dark" alt="JobTrack Tech Stack"/>
-
-<br/><br/>
-
-<img src="https://img.shields.io/badge/MONGODB-47A248?style=for-the-badge&logo=mongodb&logoColor=white"/>
-<img src="https://img.shields.io/badge/EXPRESS.JS-111111?style=for-the-badge&logo=express&logoColor=white"/>
-<img src="https://img.shields.io/badge/REACT-20232A?style=for-the-badge&logo=react&logoColor=61DAFB"/>
-<img src="https://img.shields.io/badge/NODE.JS-339933?style=for-the-badge&logo=nodedotjs&logoColor=white"/>
-<img src="https://img.shields.io/badge/JAVASCRIPT-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black"/>
-
-</div>
-
----
-
-<div align="center">
-
-# 🚀 THE CAREER WORKFLOW
-
-### From opportunity discovery to interview preparation.
-
-</div>
-
-```mermaid
-flowchart TD
-    A["🌟 Discover an Opportunity"]
-    B["💼 Add Job Application"]
-    C["📊 Track Recruitment Progress"]
-    D["🎤 Prepare for Interview"]
-    E["🏆 Move Toward Your Career Goal"]
-
-    A --> B
-    B --> C
-    C --> D
-    D --> E
-
-    style A fill:#312E81,color:#FFFFFF,stroke:#8B5CF6
-    style B fill:#312E81,color:#FFFFFF,stroke:#8B5CF6
-    style C fill:#312E81,color:#FFFFFF,stroke:#8B5CF6
-    style D fill:#164E63,color:#FFFFFF,stroke:#06B6D4
-    style E fill:#065F46,color:#FFFFFF,stroke:#10B981
+## Overview
+
+Job searching involves more than sending applications. You also need to keep track of progress, prepare for interviews, and tailor your resume to opportunities.
+
+**JobTrack** brings those activities together in a single application.
+
+## Features
+
+| Area | What it provides |
+| --- | --- |
+| Application tracker | Add, update, and manage job applications and their statuses |
+| Dashboard | View application activity and progress summaries |
+| Saved jobs | Keep bookmarked opportunities organized |
+| Resume builder | Create and manage resume content with a live preview |
+| ATS resume analysis | Review a PDF/DOCX resume against a job description and see matched or missing keywords |
+| Interview preparation | Browse questions, save questions, practise answers, and review feedback |
+| Profile and settings | Manage profile details and account preferences |
+
+> The ATS and interview feedback features provide automated guidance. Their scores should be treated as suggestions, not guarantees of hiring outcomes.
+
+## Tech stack
+
+- **Frontend:** React 18, Vite, React Router, Recharts, Lucide React
+- **Backend:** Node.js and Express
+- **Database:** MongoDB with Mongoose
+- **Authentication:** JWT and bcrypt
+- **Email:** Nodemailer (configure SMTP to enable email delivery)
+- **Resume processing:** PDF parsing and DOCX text extraction
+
+## Project structure
+
+The runnable application is inside the `New folder/` directory.
+
+```text
+JOB-APPLICATION-TRACKER/
+├── README.md
+├── LICENSE
+└── New folder/
+    ├── package.json
+    ├── .env.example
+    ├── client/
+    │   ├── package.json
+    │   └── src/
+    └── server/
+        ├── package.json
+        └── server.js
 ```
 
----
+## Getting started
 
-# ⚙️ GET STARTED
+### Prerequisites
 
-<details>
-<summary><b>📦 Prerequisites</b></summary>
-
-- Node.js
+- Node.js 18 or later
 - npm
-- MongoDB
-- Git
+- A running MongoDB instance (local or hosted)
 
-</details>
-
-<details>
-<summary><b>🚀 Installation Guide</b></summary>
-
-**1. Clone the repository**
+### 1. Clone the repository
 
 ```bash
 git clone https://github.com/pravinraj2007/JOB-APPLICATION-TRACKER.git
-```
-
-**2. Navigate into the project**
-
-```bash
 cd JOB-APPLICATION-TRACKER
 ```
 
-**3. Install dependencies**
+### 2. Open the application directory
+
+```bash
+cd "New folder"
+```
+
+### 3. Install dependencies
 
 ```bash
 npm install
 ```
 
-If the frontend and backend have separate package files, install dependencies in their respective directories.
+### 4. Configure environment variables
 
-**4. Configure environment variables**
+Copy the example file:
 
-Create the required `.env` file and configure your MongoDB connection string and other required credentials.
-
-**5. Run the application**
-
-Use the development scripts specified in your frontend and backend `package.json` files.
-
-</details>
-
----
-
-<div align="center">
-
-# 🗺️ THE ROAD AHEAD
-
-### We're continuously improving JOBTRACK.
-
-</div>
-
-| Status | Planned Improvement |
-|:---:|---|
-| 🔜 | Improve mobile responsiveness |
-| 🔜 | Add interview date reminders |
-| 🔜 | Add application search and filtering |
-| 🔜 | Improve application management UI |
-| 🔜 | Explore AI-powered job matching |
-| 🔜 | Enhance career analytics |
-| 🔜 | Improve accessibility and user experience |
-
-Have an idea that could make JOBTRACK better?
-
-<a href="https://github.com/pravinraj2007/JOB-APPLICATION-TRACKER/issues">
-<img src="https://img.shields.io/badge/SUGGEST%20A%20FEATURE-OPEN%20AN%20ISSUE-7C3AED?style=for-the-badge&logo=github"/>
-</a>
-
----
-
-<div align="center">
-
-# 🌍 OPEN SOURCE. OPEN OPPORTUNITIES.
-
-### Build. Improve. Contribute. Grow.
-
-</div>
-
-JOBTRACK welcomes meaningful contributions from developers and open-source enthusiasts.
-
-Whether you're improving the UI, fixing bugs, updating documentation, or suggesting new features — your contribution can help make the project better.
-
-### Contribution Steps
-
+**macOS / Linux**
 ```bash
-git checkout -b feature/your-feature
-
-git add .
-
-git commit -m "Add: your feature"
-
-git push origin feature/your-feature
+cp .env.example .env
 ```
 
-Then open a Pull Request on GitHub.
+**Windows PowerShell**
+```powershell
+Copy-Item .env.example .env
+```
 
-<a href="https://github.com/pravinraj2007/JOB-APPLICATION-TRACKER/issues">
-<img src="https://img.shields.io/badge/EXPLORE%20OPEN%20ISSUES-6366F1?style=for-the-badge&logo=github"/>
-</a>
+Edit `.env` and provide your MongoDB connection string and a long, random JWT secret.
+
+| Variable | Required | Description |
+| --- | --- | --- |
+| `PORT` | No | API port (defaults to `5001`) |
+| `CLIENT_URL` | No | Frontend origin (defaults to `http://localhost:5173`) |
+| `MONGODB_URI` | **Yes** | MongoDB connection string |
+| `JWT_SECRET` | **Yes** | Secret used to sign authentication tokens |
+| `EMAIL_HOST` | For email | SMTP host |
+| `EMAIL_PORT` | For email | SMTP port |
+| `EMAIL_SECURE` | For email | Whether SMTP uses a secure connection |
+| `EMAIL_USER` | For email | SMTP username |
+| `EMAIL_PASS` | For email | SMTP password or provider app password |
+| `EMAIL_FROM` | For email | Sender email address |
+
+Do not commit your real `.env` file or credentials.
+
+### 5. Start the development servers
+
+```bash
+npm run dev
+```
+
+This starts the Vite frontend and Express API together.
+
+- Frontend: http://localhost:5173
+- API: http://localhost:5001
+
+Useful commands:
+
+```bash
+npm run dev:client   # Start only the frontend
+npm run dev:server   # Start only the API
+npm run build        # Build the frontend
+npm start            # Start the API (serves the built frontend when available)
+```
+
+## Screenshots
+
+Screenshots of the actual running application will be added here. If you run the project and capture the dashboard, application tracker, and resume tools, please open an issue or pull request with the images.
+
+## Contributing
+
+Contributions, bug reports, and feature ideas are welcome.
+
+1. Check the existing issues before starting substantial work.
+2. Create a branch for your change.
+3. Keep pull requests focused and describe how you tested them.
+4. Never include secrets, personal data, or real user records in commits.
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for the contribution workflow.
+
+## Roadmap ideas
+
+- Add verified screenshots and a hosted demo
+- Improve automated test coverage
+- Add accessibility checks and responsive UI testing
+- Improve onboarding and setup validation
+
+Have an idea? [Open a feature request](https://github.com/pravinraj2007/JOB-APPLICATION-TRACKER/issues/new).
+
+## License
+
+This project is distributed under the MIT License. See [LICENSE](LICENSE).
 
 ---
 
 <div align="center">
 
-# 📜 LICENSE
+If JobTrack is useful to you, consider giving the repository a ⭐. It helps other developers discover the project.
 
-Distributed under the MIT License.
-
-See [LICENSE](LICENSE) for details.
-
-<br/>
-
-<img src="https://capsule-render.vercel.app/api?type=rect&height=3&color=0:7C3AED,50:A78BFA,100:06B6D4&section=footer" width="100%"/>
-
-# ⭐ SUPPORT JOBTRACK ⭐
-
-### Like the project? Help it reach more developers.
-
-If JOBTRACK inspires you, helps you organize your career journey, or you simply support open-source development:
-
-## Give it a star on GitHub!
-
-<a href="https://github.com/pravinraj2007/JOB-APPLICATION-TRACKER/stargazers">
-<img src="https://img.shields.io/badge/⭐%20STAR%20JOBTRACK-7C3AED?style=for-the-badge&logo=github&logoColor=white"/>
-</a>
-
-<br/><br/>
-
-<a href="https://github.com/pravinraj2007/JOB-APPLICATION-TRACKER">
-<img src="https://img.shields.io/badge/EXPLORE%20JOBTRACK-111827?style=for-the-badge&logo=github&logoColor=white"/>
-</a>
-
-<br/><br/>
-
-### Built with ❤️ for Every Job Seeker
-
-**Your next opportunity starts here.**
-
-<img src="https://capsule-render.vercel.app/api?type=waving&height=160&color=0:0891B2,50:312E81,100:050510&section=footer" width="100%"/>
+**Built to make the job-search process easier to manage.**
 
 </div>
