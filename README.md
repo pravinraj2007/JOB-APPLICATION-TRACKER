@@ -4,57 +4,58 @@
 
 ### Your job search, organized in one workspace.
 
-A career management application for tracking job applications, preparing for interviews, building resumes, and reviewing resume-to-job-description matches.
+Track applications, prepare for interviews, build resumes, and compare your resume with job descriptions — all from one career workspace.
 
 [![Stars](https://img.shields.io/github/stars/pravinraj2007/JOB-APPLICATION-TRACKER?style=for-the-badge&logo=github&color=yellow)](https://github.com/pravinraj2007/JOB-APPLICATION-TRACKER/stargazers)
 [![Forks](https://img.shields.io/github/forks/pravinraj2007/JOB-APPLICATION-TRACKER?style=for-the-badge&logo=github)](https://github.com/pravinraj2007/JOB-APPLICATION-TRACKER/network/members)
 [![Issues](https://img.shields.io/github/issues/pravinraj2007/JOB-APPLICATION-TRACKER?style=for-the-badge)](https://github.com/pravinraj2007/JOB-APPLICATION-TRACKER/issues)
 [![License](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)](LICENSE)
 
-**React · Vite · Express · MongoDB**
+**React 18 · Vite · Node.js · Express · MongoDB**
 
-[Explore the repository](https://github.com/pravinraj2007/JOB-APPLICATION-TRACKER) · [Report a bug](https://github.com/pravinraj2007/JOB-APPLICATION-TRACKER/issues/new) · [Request a feature](https://github.com/pravinraj2007/JOB-APPLICATION-TRACKER/issues/new)
+[Explore the project](https://github.com/pravinraj2007/JOB-APPLICATION-TRACKER) · [Report a bug](https://github.com/pravinraj2007/JOB-APPLICATION-TRACKER/issues/new) · [Request a feature](https://github.com/pravinraj2007/JOB-APPLICATION-TRACKER/issues/new)
 
 </div>
 
 ---
 
-## Overview
+## Why JobTrack?
 
-Job searching involves more than sending applications. You also need to keep track of progress, prepare for interviews, and tailor your resume to opportunities.
+A job search can quickly become difficult to manage: applications are spread across websites, interview preparation lives in separate notes, and resumes need to be tailored for different roles.
 
-**JobTrack** brings those activities together in a single application.
+**JobTrack brings these activities together** so you can keep your search organized and follow your progress in one place.
 
 ## Features
 
-| Area | What it provides |
+| Feature | What you can do |
 | --- | --- |
-| Application tracker | Add, update, and manage job applications and their statuses |
-| Dashboard | View application activity and progress summaries |
-| Saved jobs | Keep bookmarked opportunities organized |
-| Resume builder | Create and manage resume content with a live preview |
-| ATS resume analysis | Review a PDF/DOCX resume against a job description and see matched or missing keywords |
-| Interview preparation | Browse questions, save questions, practise answers, and review feedback |
-| Profile and settings | Manage profile details and account preferences |
+| **Job application tracker** | Add applications, update their details, and follow their status. |
+| **Dashboard** | Get an overview of your application activity and progress. |
+| **Saved jobs** | Keep interesting opportunities in one organized list. |
+| **Resume builder** | Create and edit resume content with a live preview. |
+| **ATS-style resume analysis** | Compare a PDF or DOCX resume with a job description and review matched or missing keywords. |
+| **Interview preparation** | Explore questions, save them, practise answers, and review feedback. |
+| **Profile and settings** | Manage your profile information and account preferences. |
 
-> The ATS and interview feedback features provide automated guidance. Their scores should be treated as suggestions, not guarantees of hiring outcomes.
+> **Note:** Resume matching and automated feedback are guidance tools. Their results are not a guarantee of ATS performance, interviews, or hiring outcomes.
 
 ## Tech stack
 
 - **Frontend:** React 18, Vite, React Router, Recharts, Lucide React
-- **Backend:** Node.js and Express
-- **Database:** MongoDB with Mongoose
-- **Authentication:** JWT and bcrypt
-- **Email:** Nodemailer (configure SMTP to enable email delivery)
+- **Backend:** Node.js, Express
+- **Database:** MongoDB, Mongoose
+- **Authentication:** JSON Web Tokens (JWT), bcryptjs
+- **Email:** Nodemailer with SMTP configuration
 - **Resume processing:** PDF parsing and DOCX text extraction
 
 ## Project structure
 
-The runnable application is inside the `New folder/` directory.
+The application source is located in `New folder/`.
 
 ```text
 JOB-APPLICATION-TRACKER/
 ├── README.md
+├── CONTRIBUTING.md
 ├── LICENSE
 └── New folder/
     ├── package.json
@@ -67,13 +68,13 @@ JOB-APPLICATION-TRACKER/
         └── server.js
 ```
 
-## Getting started
+## Run locally
 
 ### Prerequisites
 
 - Node.js 18 or later
 - npm
-- A running MongoDB instance (local or hosted)
+- MongoDB running locally or through a hosted provider
 
 ### 1. Clone the repository
 
@@ -82,7 +83,7 @@ git clone https://github.com/pravinraj2007/JOB-APPLICATION-TRACKER.git
 cd JOB-APPLICATION-TRACKER
 ```
 
-### 2. Open the application directory
+### 2. Open the application folder
 
 ```bash
 cd "New folder"
@@ -96,7 +97,7 @@ npm install
 
 ### 4. Configure environment variables
 
-Copy the example file:
+Create your local `.env` file from the example.
 
 **macOS / Linux**
 ```bash
@@ -108,76 +109,82 @@ cp .env.example .env
 Copy-Item .env.example .env
 ```
 
-Edit `.env` and provide your MongoDB connection string and a long, random JWT secret.
+Open `.env` and configure the values:
 
-| Variable | Required | Description |
+| Variable | Required? | Purpose |
 | --- | --- | --- |
-| `PORT` | No | API port (defaults to `5001`) |
-| `CLIENT_URL` | No | Frontend origin (defaults to `http://localhost:5173`) |
-| `MONGODB_URI` | **Yes** | MongoDB connection string |
-| `JWT_SECRET` | **Yes** | Secret used to sign authentication tokens |
-| `EMAIL_HOST` | For email | SMTP host |
-| `EMAIL_PORT` | For email | SMTP port |
-| `EMAIL_SECURE` | For email | Whether SMTP uses a secure connection |
-| `EMAIL_USER` | For email | SMTP username |
-| `EMAIL_PASS` | For email | SMTP password or provider app password |
-| `EMAIL_FROM` | For email | Sender email address |
+| `PORT` | Optional | Backend port. Defaults to `5001`. |
+| `CLIENT_URL` | Optional | Frontend origin. Defaults to `http://localhost:5173`. |
+| `MONGODB_URI` | **Required** | MongoDB connection string. |
+| `JWT_SECRET` | Recommended | Long, random secret for signing authentication tokens. |
+| `EMAIL_HOST` | Optional | SMTP server hostname. |
+| `EMAIL_PORT` | Optional | SMTP server port. |
+| `EMAIL_SECURE` | Optional | Set to `true` when your SMTP provider requires a secure connection. |
+| `EMAIL_USER` | Optional | SMTP username. |
+| `EMAIL_PASS` | Optional | SMTP password or provider app password. |
+| `EMAIL_FROM` | Optional | Sender email address. |
 
-Do not commit your real `.env` file or credentials.
+MongoDB is required for the backend to start. SMTP settings are needed for email delivery features. Use your own credentials and never commit your real `.env` file.
 
-### 5. Start the development servers
+### 5. Start the app
+
+From inside `New folder/`, run:
 
 ```bash
 npm run dev
 ```
 
-This starts the Vite frontend and Express API together.
+This starts the Vite frontend and Express backend together.
 
-- Frontend: http://localhost:5173
-- API: http://localhost:5001
+- **Frontend:** http://localhost:5173
+- **Backend API:** http://localhost:5001
 
-Useful commands:
+### Useful commands
 
-```bash
-npm run dev:client   # Start only the frontend
-npm run dev:server   # Start only the API
-npm run build        # Build the frontend
-npm start            # Start the API (serves the built frontend when available)
-```
+| Command | Purpose |
+| --- | --- |
+| `npm run dev` | Start frontend and backend together. |
+| `npm run dev:client` | Start only the frontend. |
+| `npm run dev:server` | Start only the backend. |
+| `npm run build` | Build the frontend for production. |
+| `npm start` | Start the backend server. |
 
 ## Screenshots
 
-Screenshots of the actual running application will be added here. If you run the project and capture the dashboard, application tracker, and resume tools, please open an issue or pull request with the images.
+Add screenshots of the running application here so visitors can see the actual interface. Useful first screenshots include:
+
+- Dashboard overview
+- Job application tracker
+- Resume builder and resume analysis
+- Interview preparation
+
+Only add genuine screenshots from the current application.
 
 ## Contributing
 
-Contributions, bug reports, and feature ideas are welcome.
+Contributions, bug reports, and feature suggestions are welcome!
 
-1. Check the existing issues before starting substantial work.
-2. Create a branch for your change.
-3. Keep pull requests focused and describe how you tested them.
-4. Never include secrets, personal data, or real user records in commits.
+Please read [CONTRIBUTING.md](CONTRIBUTING.md) for the development workflow and pull request checklist. You can also browse [open issues](https://github.com/pravinraj2007/JOB-APPLICATION-TRACKER/issues) or [create a feature request](https://github.com/pravinraj2007/JOB-APPLICATION-TRACKER/issues/new).
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) for the contribution workflow.
+## Roadmap
 
-## Roadmap ideas
+- [ ] Add verified product screenshots
+- [ ] Publish a hosted demo
+- [ ] Expand automated test coverage
+- [ ] Add accessibility and responsive UI checks
+- [ ] Improve onboarding and setup validation
 
-- Add verified screenshots and a hosted demo
-- Improve automated test coverage
-- Add accessibility checks and responsive UI testing
-- Improve onboarding and setup validation
-
-Have an idea? [Open a feature request](https://github.com/pravinraj2007/JOB-APPLICATION-TRACKER/issues/new).
+Have an idea? Open a [feature request](https://github.com/pravinraj2007/JOB-APPLICATION-TRACKER/issues/new).
 
 ## License
 
-This project is distributed under the MIT License. See [LICENSE](LICENSE).
+Distributed under the [MIT License](LICENSE).
 
 ---
 
 <div align="center">
 
-If JobTrack is useful to you, consider giving the repository a ⭐. It helps other developers discover the project.
+If JobTrack is useful to you, please consider giving the repository a ⭐. A genuine star helps more developers discover the project.
 
 **Built to make the job-search process easier to manage.**
 
