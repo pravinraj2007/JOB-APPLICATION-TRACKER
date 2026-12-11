@@ -15,7 +15,7 @@ const pdfParse = require('pdf-parse');
 
 const app = express();
 const PORT = Number(process.env.PORT) || 5001;
-const CLIENT_URL = process.env.CLIENT_URL || 'http://localhost:5173';
+const CLIENT_URL = process.env.CLIENT_URL || process.env.RENDER_EXTERNAL_URL || 'http://localhost:5173';
 const JWT_SECRET = process.env.JWT_SECRET || 'jobtrack-demo-secret';
 const MONGODB_URI = process.env.MONGODB_URI || '';
 const EMAIL_SECURE = String(process.env.EMAIL_SECURE || 'false').toLowerCase() === 'true';
