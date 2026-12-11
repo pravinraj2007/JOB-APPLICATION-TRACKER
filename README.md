@@ -149,16 +149,15 @@ This starts the Vite frontend and Express backend together.
 | `npm run build` | Build the frontend for production. |
 | `npm start` | Start the backend server. |
 
-## Screenshots
+## Project preview
 
-Add screenshots of the running application here so visitors can see the actual interface. Useful first screenshots include:
+The image below is a **conceptual UI mockup** to illustrate the planned JobTrack experience. It is not a screenshot of the running application.
 
-- Dashboard overview
-- Job application tracker
-- Resume builder and resume analysis
-- Interview preparation
+<div align="center">
+  <img src="download.png" alt="JobTrack conceptual dashboard and feature preview" width="100%" />
+</div>
 
-Only add genuine screenshots from the current application.
+*Actual application screenshots will be added when available.*
 
 ## Contributing
 
