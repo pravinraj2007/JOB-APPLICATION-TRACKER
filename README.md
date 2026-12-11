@@ -6,6 +6,7 @@
 
 Track applications, prepare for interviews, build resumes, and compare your resume with job descriptions — all from one career workspace.
 
+[![CI](https://github.com/pravinraj2007/JOB-APPLICATION-TRACKER/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/pravinraj2007/JOB-APPLICATION-TRACKER/actions/workflows/ci.yml)
 [![Stars](https://img.shields.io/github/stars/pravinraj2007/JOB-APPLICATION-TRACKER?style=for-the-badge&logo=github&color=yellow)](https://github.com/pravinraj2007/JOB-APPLICATION-TRACKER/stargazers)
 [![Forks](https://img.shields.io/github/forks/pravinraj2007/JOB-APPLICATION-TRACKER?style=for-the-badge&logo=github)](https://github.com/pravinraj2007/JOB-APPLICATION-TRACKER/network/members)
 [![Issues](https://img.shields.io/github/issues/pravinraj2007/JOB-APPLICATION-TRACKER?style=for-the-badge)](https://github.com/pravinraj2007/JOB-APPLICATION-TRACKER/issues)
@@ -163,12 +164,13 @@ The image below is a **conceptual UI mockup** to illustrate the planned JobTrack
 
 Contributions, bug reports, and feature suggestions are welcome!
 
-Please read [CONTRIBUTING.md](CONTRIBUTING.md) for the development workflow and pull request checklist. You can also browse [open issues](https://github.com/pravinraj2007/JOB-APPLICATION-TRACKER/issues) or [create a feature request](https://github.com/pravinraj2007/JOB-APPLICATION-TRACKER/issues/new).
+Please read [CONTRIBUTING.md](CONTRIBUTING.md) for the development workflow and pull request checklist. See the [Code of Conduct](CODE_OF_CONDUCT.md) and [Security Policy](SECURITY.md) before participating or reporting a vulnerability. You can also browse [open issues](https://github.com/pravinraj2007/JOB-APPLICATION-TRACKER/issues) or [create a feature request](https://github.com/pravinraj2007/JOB-APPLICATION-TRACKER/issues/new).
 
 ## Roadmap
 
 - [ ] Add verified product screenshots
 - [ ] Publish a hosted demo
+- [x] Add automated frontend production-build checks with GitHub Actions
 - [ ] Expand automated test coverage
 - [ ] Add accessibility and responsive UI checks
 - [ ] Improve onboarding and setup validation
