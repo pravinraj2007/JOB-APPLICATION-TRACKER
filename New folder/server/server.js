@@ -16,13 +16,19 @@ const pdfParse = require('pdf-parse');
 const app = express();
 const PORT = Number(process.env.PORT) || 5001;
 const CLIENT_URL = process.env.CLIENT_URL || process.env.RENDER_EXTERNAL_URL || 'http://localhost:5173';
-const JWT_SECRET = process.env.JWT_SECRET || 'jobtrack-demo-secret';
+const JWT_SECRET = process.env.JWT_SECRET || '';
 const MONGODB_URI = process.env.MONGODB_URI || '';
+const IS_PRODUCTION = process.env.NODE_ENV === 'production' || Boolean(process.env.RENDER_EXTERNAL_URL);
 const EMAIL_SECURE = String(process.env.EMAIL_SECURE || 'false').toLowerCase() === 'true';
 const OTP_TTL_MS = 10 * 60 * 1000;
 
 if (!MONGODB_URI) {
-  console.error('FATAL: MONGODB_URI is missing from the root .env file. MongoDB persistence is required for startup.');
+  console.error('FATAL: MONGODB_URI is missing. MongoDB persistence is required for startup.');
+  process.exit(1);
+}
+
+if (!JWT_SECRET) {
+  console.error('FATAL: JWT_SECRET is missing. Set a long, random secret in the environment before starting JobTrack.');
   process.exit(1);
 }
 
@@ -2079,7 +2085,11 @@ async function startServer() {
       autoIndex: true,
     });
     console.log('MongoDB connected successfully.');
-    await seedDemoData();
+    if (!IS_PRODUCTION) {
+      await seedDemoData();
+    } else {
+      console.log('Production mode: demo account and sample data seeding skipped.');
+    }
     await migrateLegacyResumeRecords();
     app.listen(PORT, () => {
       console.log(`JobTrack API running on http://localhost:${PORT}`);
