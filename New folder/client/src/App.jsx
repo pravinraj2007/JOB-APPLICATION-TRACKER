@@ -1031,7 +1031,7 @@ function EmailVerificationPage() {
     setStatus('');
 
     try {
-      const response = await fetch('http://localhost:5001/api/auth/verify-email', {
+      const response = await fetch('/api/auth/verify-email', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email, code: joined }),
@@ -1055,7 +1055,7 @@ function EmailVerificationPage() {
     setIsResending(true);
     setStatus('');
     try {
-      const response = await fetch('http://localhost:5001/api/auth/resend-verification', {
+      const response = await fetch('/api/auth/resend-verification', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email }),
@@ -1127,7 +1127,7 @@ function ForgotPasswordPage() {
     setStatus('');
 
     try {
-      const response = await fetch('http://localhost:5001/api/auth/forgot-password', {
+      const response = await fetch('/api/auth/forgot-password', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email: trimmedEmail }),
@@ -1199,7 +1199,7 @@ function ResetPasswordPage() {
     setStatus('');
 
     try {
-      const response = await fetch('http://localhost:5001/api/auth/reset-password', {
+      const response = await fetch('/api/auth/reset-password', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ token, newPassword: password, confirmPassword }),
@@ -1279,7 +1279,7 @@ function DashboardPage({ auth, jobs, bookmarks, theme, handleLogout }) {
   const loadSummary = async () => {
     try {
       const query = new URLSearchParams({ range, status: statusFilter });
-      const response = await fetch(`http://localhost:5001/api/dashboard/summary?${query}`, { headers: { Authorization: `Bearer ${auth.token}` } });
+      const response = await fetch(`/api/dashboard/summary?${query}`, { headers: { Authorization: `Bearer ${auth.token}` } });
       const data = await response.json();
       if (!response.ok) throw new Error(data.message || 'Unable to load dashboard data.');
       setSummary(data.data);
@@ -1338,7 +1338,7 @@ function RecommendationsPage({ auth, jobs, resume, toggleBookmark }) {
     setError('');
 
     try {
-      const response = await fetch('http://localhost:5001/api/recommendations', {
+      const response = await fetch('/api/recommendations', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -1364,7 +1364,7 @@ function RecommendationsPage({ auth, jobs, resume, toggleBookmark }) {
 
   const applyToJob = async (job) => {
     try {
-      const response = await fetch('http://localhost:5001/api/jobs', { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${auth.token}` }, body: JSON.stringify({ title: job.title, company: job.company, location: job.location, salary: job.salary, workArrangement: job.workMode, status: 'Applied', requiredSkills: job.matchingSkills.concat(job.missingSkills), notes: 'Added from Job Recommendations.' }) });
+      const response = await fetch('/api/jobs', { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${auth.token}` }, body: JSON.stringify({ title: job.title, company: job.company, location: job.location, salary: job.salary, workArrangement: job.workMode, status: 'Applied', requiredSkills: job.matchingSkills.concat(job.missingSkills), notes: 'Added from Job Recommendations.' }) });
       if (!response.ok) throw new Error('Unable to add this recommendation to applications.');
       setActionMessage(`${job.title} was added to your applications.`);
     } catch (actionError) { setActionMessage(actionError.message); }
@@ -1474,8 +1474,8 @@ function SkillGapPage({ auth, jobs, resume }) {
   const analyzeSkillGap = async () => {
     const currentSkills = skills.split(',').map((item) => item.trim()).filter(Boolean);
     try {
-      if (auth.token && resume) await fetch('http://localhost:5001/api/resume', { method: 'PUT', headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${auth.token}` }, body: JSON.stringify({ ...resume, skills: currentSkills }) });
-      const response = await fetch(`http://localhost:5001/api/skill-gap/${jobId}`, { headers: { Authorization: `Bearer ${auth.token}` } });
+      if (auth.token && resume) await fetch('/api/resume', { method: 'PUT', headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${auth.token}` }, body: JSON.stringify({ ...resume, skills: currentSkills }) });
+      const response = await fetch(`/api/skill-gap/${jobId}`, { headers: { Authorization: `Bearer ${auth.token}` } });
       const data = await response.json();
       if (!response.ok) throw new Error(data.message || 'Unable to analyze skill gap.');
       setAnalysis({ ...data, matching: data.matchingSkills, missing: data.missingSkills, priorities: data.missingSkills.map((item) => ({ ...item, learning: `Practice ${item.skill} through a project or course.` })) });
@@ -1582,7 +1582,7 @@ function JobsPage({ jobs, setJobs, getSelectedStatus, toggleBookmark, bookmarks,
     if (auth?.token) {
       try {
         const method = isEditing ? 'PUT' : 'POST';
-        const url = isEditing ? `http://localhost:5001/api/jobs/${editingId}` : 'http://localhost:5001/api/jobs';
+        const url = isEditing ? `/api/jobs/${editingId}` : '/api/jobs';
         const response = await fetch(url, {
           method,
           headers: {
@@ -1621,7 +1621,7 @@ function JobsPage({ jobs, setJobs, getSelectedStatus, toggleBookmark, bookmarks,
   const handleDelete = async (id) => {
     if (auth?.token) {
       try {
-        const response = await fetch(`http://localhost:5001/api/jobs/${id}`, {
+        const response = await fetch(`/api/jobs/${id}`, {
           method: 'DELETE',
           headers: { Authorization: `Bearer ${auth.token}` },
         });
@@ -1643,7 +1643,7 @@ function JobsPage({ jobs, setJobs, getSelectedStatus, toggleBookmark, bookmarks,
 
     if (auth?.token) {
       try {
-        const response = await fetch(`http://localhost:5001/api/jobs/${id}`, {
+        const response = await fetch(`/api/jobs/${id}`, {
           method: 'PUT',
           headers: {
             'Content-Type': 'application/json',
@@ -1803,7 +1803,7 @@ function SavedJobsPage({ jobs, setJobs, bookmarks, toggleBookmark, auth }) {
 
   const updateJob = async (job, changes) => {
     try {
-      const response = await fetch(`http://localhost:5001/api/jobs/${job._id || job.id}`, { method: 'PUT', headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${auth.token}` }, body: JSON.stringify(changes) });
+      const response = await fetch(`/api/jobs/${job._id || job.id}`, { method: 'PUT', headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${auth.token}` }, body: JSON.stringify(changes) });
       const data = await response.json();
       if (!response.ok) throw new Error(data.message || 'Unable to update saved job.');
       setJobs((current) => current.map((item) => String(item._id || item.id) === String(job._id || job.id) ? (data.job || { ...item, ...changes }) : item));
@@ -1814,7 +1814,7 @@ function SavedJobsPage({ jobs, setJobs, bookmarks, toggleBookmark, auth }) {
   const deleteJob = async (job) => {
     if (!window.confirm(`Delete ${job.title} from your jobs?`)) return;
     try {
-      const response = await fetch(`http://localhost:5001/api/jobs/${job._id || job.id}`, { method: 'DELETE', headers: { Authorization: `Bearer ${auth.token}` } });
+      const response = await fetch(`/api/jobs/${job._id || job.id}`, { method: 'DELETE', headers: { Authorization: `Bearer ${auth.token}` } });
       if (!response.ok) throw new Error('Unable to delete job.');
       setJobs((current) => current.filter((item) => String(item._id || item.id) !== String(job._id || job.id)));
       setSelectedJob(null);
@@ -1879,7 +1879,7 @@ function ResumeBuilderPage({ resume, setResume, auth }) {
     if (!auth?.token || !resume) return false;
 
     try {
-      const response = await fetch('http://localhost:5001/api/resume', {
+      const response = await fetch('/api/resume', {
         method: 'PUT',
         headers: {
           'Content-Type': 'application/json',
@@ -2513,7 +2513,7 @@ function ResumeMatchingPage({ auth, jobs, resume }) {
       body.append('resumeText', resumeText || (resume ? JSON.stringify(resume) : ''));
       body.append('jobTitle', 'Target opportunity');
       if (resumeFile) body.append('resume', resumeFile);
-      const response = await fetch('http://localhost:5001/api/resume/match', { method: 'POST', headers: { Authorization: `Bearer ${auth.token}` }, body });
+      const response = await fetch('/api/resume/match', { method: 'POST', headers: { Authorization: `Bearer ${auth.token}` }, body });
       const data = await response.json();
       if (!response.ok) throw new Error(data.message || 'Unable to match your resume.');
       setMatch(data.match);
@@ -2563,7 +2563,7 @@ function ATSCheckerPage({ auth }) {
       const body = new FormData();
       if (file) body.append('resume', file); else body.append('resumeText', resumeText.trim());
       body.append('jobDescription', jobDescription.trim()); body.append('jobTitle', jobTitle.trim());
-      const response = await fetch('http://localhost:5001/api/ats/analyze', { method: 'POST', headers: { Authorization: `Bearer ${auth.token}` }, body });
+      const response = await fetch('/api/ats/analyze', { method: 'POST', headers: { Authorization: `Bearer ${auth.token}` }, body });
       const payload = await response.json();
       if (!response.ok) throw new Error(payload.message || 'Unable to analyze this resume.');
       setResult(payload.data || payload.analysis);
@@ -2707,11 +2707,11 @@ function InterviewPage({ auth }) {
     setLoading(true); setError('');
     try {
       const params = new URLSearchParams({ search, category, difficulty, role });
-      const response = await fetch(`http://localhost:5001/api/interview?${params}`, { headers: { Authorization: `Bearer ${auth.token}` } });
+      const response = await fetch(`/api/interview?${params}`, { headers: { Authorization: `Bearer ${auth.token}` } });
       const data = await response.json();
       if (!response.ok) throw new Error(data.message || 'Unable to load interview questions.');
       setQuestions(data.questions || []); setStats(data.stats || stats);
-      const historyResponse = await fetch('http://localhost:5001/api/interview/history', { headers: { Authorization: `Bearer ${auth.token}` } });
+      const historyResponse = await fetch('/api/interview/history', { headers: { Authorization: `Bearer ${auth.token}` } });
       if (historyResponse.ok) setHistory((await historyResponse.json()).history || []);
     } catch (loadError) { setError(loadError.message); } finally { setLoading(false); }
   };
@@ -2720,7 +2720,7 @@ function InterviewPage({ auth }) {
 
   const toggleSave = async (question) => {
     try {
-      const response = await fetch(`http://localhost:5001/api/interview/saved${question.saved ? `/${question.id}` : ''}`, { method: question.saved ? 'DELETE' : 'POST', headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${auth.token}` }, body: question.saved ? undefined : JSON.stringify({ questionId: question.id }) });
+      const response = await fetch(`/api/interview/saved${question.saved ? `/${question.id}` : ''}`, { method: question.saved ? 'DELETE' : 'POST', headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${auth.token}` }, body: question.saved ? undefined : JSON.stringify({ questionId: question.id }) });
       if (!response.ok) throw new Error('Unable to update saved questions.');
       setQuestions((current) => current.map((item) => item.id === question.id ? { ...item, saved: !question.saved } : item));
       setStats((current) => ({ ...current, savedQuestions: Math.max(0, current.savedQuestions + (question.saved ? -1 : 1)) }));
@@ -2731,7 +2731,7 @@ function InterviewPage({ auth }) {
   const submitAnswer = async (event) => {
     event.preventDefault();
     try {
-      const response = await fetch('http://localhost:5001/api/interview/practice', { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${auth.token}` }, body: JSON.stringify({ questionId: practiceQuestion.id, answer }) });
+      const response = await fetch('/api/interview/practice', { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${auth.token}` }, body: JSON.stringify({ questionId: practiceQuestion.id, answer }) });
       const data = await response.json();
       if (!response.ok) throw new Error(data.message || 'Unable to evaluate answer.');
       setFeedback(data.practice); setStats((current) => ({ ...current, answeredQuestions: current.answeredQuestions + 1, practiceSessions: current.practiceSessions + 1, averageScore: current.practiceSessions ? Math.round((current.averageScore * current.practiceSessions + data.practice.score) / (current.practiceSessions + 1)) : data.practice.score }));
@@ -2746,7 +2746,7 @@ function InterviewPage({ auth }) {
     setError(''); setMockMessage('');
     try {
       const params = new URLSearchParams({ category: mockCategory, difficulty: mockDifficulty, role: mockRole });
-      const response = await fetch(`http://localhost:5001/api/interview/mock?${params}`, { headers: { Authorization: `Bearer ${auth.token}` } });
+      const response = await fetch(`/api/interview/mock?${params}`, { headers: { Authorization: `Bearer ${auth.token}` } });
       const data = await response.json();
       if (!response.ok) throw new Error(data.message || 'Unable to build this mock interview.');
       if (!data.questions?.length) { setError(data.fallbackMessage || 'No questions are available for this interview type yet.'); return; }
@@ -2790,7 +2790,7 @@ function CareerPage({ auth }) {
   const loadOverview = async () => {
     setLoading(true);
     try {
-      const response = await fetch('http://localhost:5001/api/career/overview', { headers: { Authorization: `Bearer ${auth.token}` } });
+      const response = await fetch('/api/career/overview', { headers: { Authorization: `Bearer ${auth.token}` } });
       const data = await response.json();
       if (!response.ok) throw new Error(data.message || 'Unable to load career guidance.');
       setOverview(data.data); setProfile(data.data.profile || {});
@@ -2802,7 +2802,7 @@ function CareerPage({ auth }) {
   const saveProfile = async (event) => {
     event.preventDefault(); setStatus('');
     try {
-      const response = await fetch('http://localhost:5001/api/career/profile', { method: 'PUT', headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${auth.token}` }, body: JSON.stringify(profile) });
+      const response = await fetch('/api/career/profile', { method: 'PUT', headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${auth.token}` }, body: JSON.stringify(profile) });
       const data = await response.json(); if (!response.ok) throw new Error(data.message || 'Unable to save career profile.');
       setStatus('Career profile saved.'); await loadOverview();
     } catch (error) { setStatus(error.message); }
@@ -2811,20 +2811,20 @@ function CareerPage({ auth }) {
   const addGoal = async (event) => {
     event.preventDefault();
     try {
-      const response = await fetch('http://localhost:5001/api/career/learning-goals', { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${auth.token}` }, body: JSON.stringify(goal) });
+      const response = await fetch('/api/career/learning-goals', { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${auth.token}` }, body: JSON.stringify(goal) });
       const data = await response.json(); if (!response.ok) throw new Error(data.message || 'Unable to add learning goal.');
       setGoal({ skill: '', description: '', priority: 'Medium', targetDate: '' }); await loadOverview();
     } catch (error) { setStatus(error.message); }
   };
 
   const updateGoal = async (item, changes) => {
-    await fetch(`http://localhost:5001/api/career/learning-goals/${item._id || item.id}`, { method: 'PUT', headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${auth.token}` }, body: JSON.stringify(changes) });
+    await fetch(`/api/career/learning-goals/${item._id || item.id}`, { method: 'PUT', headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${auth.token}` }, body: JSON.stringify(changes) });
     loadOverview();
   };
 
   const askAssistant = async (event) => {
     event.preventDefault();
-    const response = await fetch('http://localhost:5001/api/career/assistant', { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${auth.token}` }, body: JSON.stringify({ question: assistantQuestion }) });
+    const response = await fetch('/api/career/assistant', { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${auth.token}` }, body: JSON.stringify({ question: assistantQuestion }) });
     const data = await response.json(); if (response.ok) setAssistantResult(data); else setStatus(data.message || 'Assistant unavailable.');
   };
 
@@ -2851,7 +2851,7 @@ function AnalyticsPage({ auth }) {
   const [error, setError] = useState('');
 
   useEffect(() => {
-    fetch('http://localhost:5001/api/analytics', { headers: { Authorization: `Bearer ${auth.token}` } }).then(async (response) => { const payload = await response.json(); if (!response.ok) throw new Error(payload.message || 'Unable to load analytics.'); setData(payload.analytics); }).catch((loadError) => setError(loadError.message));
+    fetch('/api/analytics', { headers: { Authorization: `Bearer ${auth.token}` } }).then(async (response) => { const payload = await response.json(); if (!response.ok) throw new Error(payload.message || 'Unable to load analytics.'); setData(payload.analytics); }).catch((loadError) => setError(loadError.message));
   }, [auth?.token]);
 
   if (error) return <div className="page-section"><div className="panel-card error-box">{error}</div></div>;
@@ -2866,9 +2866,9 @@ function CareerRoadmapPage({ auth }) {
   const [role, setRole] = useState('Software Engineer');
   const [roadmap, setRoadmap] = useState(null);
   const [error, setError] = useState('');
-  const loadRoadmap = async (nextRole = role) => { try { const response = await fetch(`http://localhost:5001/api/career/roadmap?role=${encodeURIComponent(nextRole)}`, { headers: { Authorization: `Bearer ${auth.token}` } }); const data = await response.json(); if (!response.ok) throw new Error(data.message || 'Unable to load roadmap.'); setRoadmap(data); } catch (loadError) { setError(loadError.message); } };
+  const loadRoadmap = async (nextRole = role) => { try { const response = await fetch(`/api/career/roadmap?role=${encodeURIComponent(nextRole)}`, { headers: { Authorization: `Bearer ${auth.token}` } }); const data = await response.json(); if (!response.ok) throw new Error(data.message || 'Unable to load roadmap.'); setRoadmap(data); } catch (loadError) { setError(loadError.message); } };
   useEffect(() => { loadRoadmap(); }, [auth?.token]);
-  const updateStatus = async (item, status) => { const response = await fetch(`http://localhost:5001/api/career/roadmap/${item._id}`, { method: 'PATCH', headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${auth.token}` }, body: JSON.stringify({ status }) }); if (response.ok) loadRoadmap(); };
+  const updateStatus = async (item, status) => { const response = await fetch(`/api/career/roadmap/${item._id}`, { method: 'PATCH', headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${auth.token}` }, body: JSON.stringify({ status }) }); if (response.ok) loadRoadmap(); };
   return <div className="page-section roadmap-page"><div className="panel-card"><div className="panel-heading"><div><span className="eyebrow">PERSONALIZED PLAN</span><h3>Career Roadmap</h3><p className="panel-subtitle">A persisted plan for skills, learning, projects, certifications, interview preparation, and applications.</p></div><label className="field-label"><span>Target job</span><select value={role} onChange={(event) => { setRole(event.target.value); loadRoadmap(event.target.value); }}><option>Frontend Developer</option><option>Backend Developer</option><option>Full Stack Developer</option><option>Data Analyst</option><option>Data Scientist</option><option>Software Engineer</option></select></label></div>{error && <p className="form-error">{error}</p>}{roadmap && <><div className="roadmap-progress"><div className="progress-label"><span>{roadmap.targetRole} readiness</span><strong>{roadmap.progress}%</strong></div><div className="progress-track"><span style={{ width: `${roadmap.progress}%` }} /></div></div><div className="roadmap-grid">{roadmap.items.map((item) => <article className="roadmap-card" key={item._id}><span className="result-kicker">{item.category}</span><h4>{item.title}</h4><p>{item.description}</p><select value={item.status} onChange={(event) => updateStatus(item, event.target.value)}><option>Not Started</option><option>In Progress</option><option>Completed</option></select></article>)}</div></>}</div></div>;
 }
 
@@ -2882,8 +2882,8 @@ function InterviewSimulatorPage({ auth }) {
   const [scores, setScores] = useState([]);
   const [feedback, setFeedback] = useState(null);
   const [message, setMessage] = useState('');
-  const start = async () => { const response = await fetch(`http://localhost:5001/api/interview/mock?category=${type}&difficulty=Medium&role=${encodeURIComponent(role)}`, { headers: { Authorization: `Bearer ${auth.token}` } }); const data = await response.json(); if (!response.ok) return setMessage(data.message || 'Unable to start simulator.'); setQuestions(data.questions || []); setIndex(0); setScores([]); setFeedback(null); setAnswer(''); setMessage(data.fallbackMessage || `${experience} simulator ready.`); };
-  const submit = async (event) => { event.preventDefault(); const question = questions[index]; const response = await fetch('http://localhost:5001/api/interview/practice', { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${auth.token}` }, body: JSON.stringify({ questionId: question.id, answer }) }); const data = await response.json(); if (!response.ok) return setMessage(data.message || 'Unable to score answer.'); setFeedback(data.practice); setScores((current) => [...current, data.practice.score]); };
+  const start = async () => { const response = await fetch(`/api/interview/mock?category=${type}&difficulty=Medium&role=${encodeURIComponent(role)}`, { headers: { Authorization: `Bearer ${auth.token}` } }); const data = await response.json(); if (!response.ok) return setMessage(data.message || 'Unable to start simulator.'); setQuestions(data.questions || []); setIndex(0); setScores([]); setFeedback(null); setAnswer(''); setMessage(data.fallbackMessage || `${experience} simulator ready.`); };
+  const submit = async (event) => { event.preventDefault(); const question = questions[index]; const response = await fetch('/api/interview/practice', { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${auth.token}` }, body: JSON.stringify({ questionId: question.id, answer }) }); const data = await response.json(); if (!response.ok) return setMessage(data.message || 'Unable to score answer.'); setFeedback(data.practice); setScores((current) => [...current, data.practice.score]); };
   const next = () => { setIndex((current) => current + 1); setAnswer(''); setFeedback(null); };
   const overall = scores.length ? Math.round(scores.reduce((sum, score) => sum + score, 0) / scores.length) : 0;
   return <div className="page-section simulator-page"><div className="panel-card"><div className="panel-heading"><div><span className="eyebrow">PRACTICE ROOM</span><h3>Interview Simulator</h3><p className="panel-subtitle">Generate a role-specific session, answer each question, and review your score.</p></div>{scores.length > 0 && <div className="score-badge">Overall {overall}/100</div>}</div><div className="form-grid three-cols"><label className="field-label"><span>Job role</span><select value={role} onChange={(event) => setRole(event.target.value)}><option>Software Engineer</option><option>Frontend Developer</option><option>Backend Developer</option><option>Full Stack Developer</option><option>Data Analyst</option></select></label><label className="field-label"><span>Experience level</span><select value={experience} onChange={(event) => setExperience(event.target.value)}><option>Entry level</option><option>Mid level</option><option>Senior</option></select></label><label className="field-label"><span>Interview type</span><select value={type} onChange={(event) => setType(event.target.value)}><option>HR</option><option>Behavioral</option><option>Technical</option><option>Situational</option></select></label></div><button className="primary-btn" type="button" onClick={start}>Generate simulator questions</button>{message && <p className="info-box">{message}</p>}{questions[index] && <div className="simulator-question"><span className="result-kicker">Question {index + 1} of {questions.length}</span><h3>{questions[index].question}</h3>{!feedback ? <form onSubmit={submit}><textarea rows="8" value={answer} onChange={(event) => setAnswer(event.target.value)} placeholder="Write your answer with specific evidence..." required /><button className="primary-btn" type="submit">Evaluate answer</button></form> : <div className="feedback-grid"><div className="score-badge">{feedback.score}/100</div><div><h4>Strengths</h4>{feedback.strengths.map((item) => <p key={item}>• {item}</p>)}<h4>Improvement suggestions</h4>{feedback.areasForImprovement.map((item) => <p key={item}>• {item}</p>)}<button className="secondary-btn" type="button" onClick={next}>{index + 1 < questions.length ? 'Next question' : 'Finish session'}</button></div></div>}</div>}{scores.length > 0 && !questions[index] && <div className="info-box"><strong>Session complete: {overall}/100</strong><p>Review your answer feedback above and start another session to practice a different interview type.</p></div>}</div></div>;
@@ -2908,13 +2908,13 @@ function ToolPage({ auth, jobs, resume, mode }) {
     notifications: { kind: 'notifications', title: 'Notification Center' },
   };
   const config = configs[mode];
-  const load = async () => { if (!config) return; const response = await fetch(`http://localhost:5001/api/tools/${config.kind}`, { headers: { Authorization: `Bearer ${auth.token}` } }); const data = await response.json(); if (response.ok) setItems(data.items || []); };
+  const load = async () => { if (!config) return; const response = await fetch(`/api/tools/${config.kind}`, { headers: { Authorization: `Bearer ${auth.token}` } }); const data = await response.json(); if (response.ok) setItems(data.items || []); };
   useEffect(() => { load(); }, [auth?.token, mode]);
   const update = (key, value) => setForm((current) => ({ ...current, [key]: value }));
-  const save = async (data = form, title = form.title || form.name || 'Saved item') => { const response = await fetch(`http://localhost:5001/api/tools/${config.kind}${editId ? `/${editId}` : ''}`, { method: editId ? 'PUT' : 'POST', headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${auth.token}` }, body: JSON.stringify({ ...data, title }) }); const payload = await response.json(); if (!response.ok) return setStatus(payload.message || 'Unable to save item.'); if (!editId && mode === 'alerts') await fetch('http://localhost:5001/api/tools/notifications', { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${auth.token}` }, body: JSON.stringify({ title: 'Job alert saved', message: `Your ${data.role || 'new'} job alert is active.` }) }); setStatus(editId ? 'Updated your saved item.' : 'Saved to your account.'); setForm({}); setGenerated(''); setEditId(null); load(); };
-  const remove = async (item) => { await fetch(`http://localhost:5001/api/tools/${config.kind}/${item._id}`, { method: 'DELETE', headers: { Authorization: `Bearer ${auth.token}` } }); load(); };
+  const save = async (data = form, title = form.title || form.name || 'Saved item') => { const response = await fetch(`/api/tools/${config.kind}${editId ? `/${editId}` : ''}`, { method: editId ? 'PUT' : 'POST', headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${auth.token}` }, body: JSON.stringify({ ...data, title }) }); const payload = await response.json(); if (!response.ok) return setStatus(payload.message || 'Unable to save item.'); if (!editId && mode === 'alerts') await fetch('/api/tools/notifications', { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${auth.token}` }, body: JSON.stringify({ title: 'Job alert saved', message: `Your ${data.role || 'new'} job alert is active.` }) }); setStatus(editId ? 'Updated your saved item.' : 'Saved to your account.'); setForm({}); setGenerated(''); setEditId(null); load(); };
+  const remove = async (item) => { await fetch(`/api/tools/${config.kind}/${item._id}`, { method: 'DELETE', headers: { Authorization: `Bearer ${auth.token}` } }); load(); };
   const edit = (item) => { setEditId(item._id); setForm({ ...item.data, title: item.title, name: item.data.name || item.title }); window.scrollTo({ top: 0, behavior: 'smooth' }); };
-  const markRead = async (item) => { await fetch(`http://localhost:5001/api/tools/notifications/${item._id}`, { method: 'PUT', headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${auth.token}` }, body: JSON.stringify({ ...item.data, title: item.title, read: true }) }); load(); };
+  const markRead = async (item) => { await fetch(`/api/tools/notifications/${item._id}`, { method: 'PUT', headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${auth.token}` }, body: JSON.stringify({ ...item.data, title: item.title, read: true }) }); load(); };
   const generateText = () => {
     if (mode === 'cover-letter') setGenerated(`Dear Hiring Team at ${form.company || 'the company'},\n\nI am excited to apply for the ${form.jobTitle || 'role'} position. My experience with ${resume?.skills?.slice(0, 4).join(', ') || 'relevant product and technical work'} aligns with the role's needs. ${form.description || 'I would welcome the opportunity to contribute measurable results to your team.'}\n\nThank you for your consideration. I would be glad to discuss how I can contribute.\n\nSincerely,\n${resume?.fullName || auth.user.name}`);
     if (mode === 'email') setGenerated(`Subject: ${form.emailType || 'Application'} - ${form.jobTitle || 'Job opportunity'}\n\nHello ${form.recipient || 'there'},\n\nI am reaching out regarding ${form.jobTitle || 'the opportunity'} at ${form.company || 'your company'}. ${form.context || 'I am interested in learning more and have attached my resume for consideration.'}\n\nThank you,\n${resume?.fullName || auth.user.name}`);
@@ -2931,7 +2931,7 @@ function ToolPage({ auth, jobs, resume, mode }) {
     if (mode === 'portfolio') return <><label className="field-label"><span>Project title</span><input value={form.title || ''} onChange={(event) => update('title', event.target.value)} /></label><label className="field-label"><span>Technologies</span><input value={form.technologies || ''} onChange={(event) => update('technologies', event.target.value)} /></label><label className="field-label"><span>GitHub URL</span><input value={form.githubUrl || ''} onChange={(event) => update('githubUrl', event.target.value)} /></label><label className="field-label"><span>Demo URL</span><input value={form.demoUrl || ''} onChange={(event) => update('demoUrl', event.target.value)} /></label><label className="field-label full-span"><span>Description</span><textarea rows="4" value={form.description || ''} onChange={(event) => update('description', event.target.value)} /></label></>;
     return <><label className="field-label"><span>Company</span><input value={form.company || ''} onChange={(event) => update('company', event.target.value)} /></label><label className="field-label"><span>Job</span><input value={form.job || ''} onChange={(event) => update('job', event.target.value)} /></label><label className="field-label"><span>Date</span><input type="date" value={form.date || ''} onChange={(event) => update('date', event.target.value)} /></label><label className="field-label"><span>Time</span><input type="time" value={form.time || ''} onChange={(event) => update('time', event.target.value)} /></label><label className="field-label"><span>Interview type</span><input value={form.type || ''} onChange={(event) => update('type', event.target.value)} /></label><label className="field-label"><span>Meeting link</span><input value={form.link || ''} onChange={(event) => update('link', event.target.value)} /></label><label className="field-label full-span"><span>Notes</span><textarea rows="3" value={form.notes || ''} onChange={(event) => update('notes', event.target.value)} /></label></>;
   };
-  if (mode === 'notifications') return <div className="page-section"><div className="panel-card"><div className="panel-heading"><div><h3>Notification Center</h3><p className="panel-subtitle">{items.filter((item) => !item.read).length} unread notifications.</p></div><button className="secondary-btn" onClick={async () => { await fetch('http://localhost:5001/api/tools/notifications/read-all', { method: 'PATCH', headers: { Authorization: `Bearer ${auth.token}` } }); load(); }}>Mark all read</button></div>{items.length ? items.map((item) => <div className={`notification-row ${item.read ? 'read' : ''}`} key={item._id}><div><strong>{item.title}</strong><p>{item.data.message || item.data.description}</p></div><div className="mini-actions"><button className="small-btn ghost-btn" onClick={() => markRead(item)}>Mark read</button><button className="small-btn ghost-btn danger" onClick={() => remove(item)}>Delete</button></div></div>) : <div className="empty-state">No notifications yet.</div>}</div></div>;
+  if (mode === 'notifications') return <div className="page-section"><div className="panel-card"><div className="panel-heading"><div><h3>Notification Center</h3><p className="panel-subtitle">{items.filter((item) => !item.read).length} unread notifications.</p></div><button className="secondary-btn" onClick={async () => { await fetch('/api/tools/notifications/read-all', { method: 'PATCH', headers: { Authorization: `Bearer ${auth.token}` } }); load(); }}>Mark all read</button></div>{items.length ? items.map((item) => <div className={`notification-row ${item.read ? 'read' : ''}`} key={item._id}><div><strong>{item.title}</strong><p>{item.data.message || item.data.description}</p></div><div className="mini-actions"><button className="small-btn ghost-btn" onClick={() => markRead(item)}>Mark read</button><button className="small-btn ghost-btn danger" onClick={() => remove(item)}>Delete</button></div></div>) : <div className="empty-state">No notifications yet.</div>}</div></div>;
   if (mode === 'comparison') return <div className="page-section"><div className="panel-card"><div className="panel-heading"><div><h3>Job Comparison</h3><p className="panel-subtitle">Select two to four tracked jobs for a side-by-side view.</p></div></div><div className="comparison-picker">{jobs.map((job) => <label key={job._id || job.id}><input type="checkbox" checked={selectedJobs.includes(String(job._id || job.id))} onChange={() => setSelectedJobs((current) => current.includes(String(job._id || job.id)) ? current.filter((id) => id !== String(job._id || job.id)) : current.length < 4 ? [...current, String(job._id || job.id)] : current)} />{job.title} · {job.company}</label>)}</div>{selectedJobs.length >= 2 ? <div className="comparison-table"><table><thead><tr><th>Criteria</th>{jobs.filter((job) => selectedJobs.includes(String(job._id || job.id))).map((job) => <th key={job._id || job.id}>{job.title}</th>)}</tr></thead><tbody>{['company', 'salary', 'location', 'workArrangement', 'experienceLevel', 'jobType', 'requiredSkills'].map((field) => <tr key={field}><th>{field}</th>{jobs.filter((job) => selectedJobs.includes(String(job._id || job.id))).map((job) => <td key={job._id || job.id}>{Array.isArray(job[field]) ? job[field].join(', ') : job[field] || 'Not set'}</td>)}</tr>)}</tbody></table></div> : <div className="empty-state">Choose at least two jobs.</div>}</div></div>;
   if (mode === 'salary') return <div className="page-section"><div className="panel-card"><div className="panel-heading"><div><h3>Salary Insights</h3><p className="panel-subtitle">Estimates use only salary ranges already stored in your tracked jobs.</p></div></div><div className="form-grid three-cols"><label className="field-label"><span>Job title</span><input value={form.jobTitle || ''} onChange={(event) => update('jobTitle', event.target.value)} /></label><label className="field-label"><span>Location</span><input value={form.location || ''} onChange={(event) => update('location', event.target.value)} /></label><label className="field-label"><span>Experience</span><input value={form.experience || ''} onChange={(event) => update('experience', event.target.value)} /></label></div><button className="primary-btn" onClick={() => setGenerated('')}>Compare tracked salaries</button><div className="salary-insight-grid">{jobs.filter((job) => (!form.jobTitle || job.title.toLowerCase().includes(form.jobTitle.toLowerCase())) && (!form.location || String(job.location).toLowerCase().includes(form.location.toLowerCase()))).map((job) => <div className="result-block" key={job._id || job.id}><strong>{job.title}</strong><p>{job.company} · {job.location}</p><h4>{job.salary || 'Salary not available'}</h4><small>Estimate based on your stored application data, not market-wide salary data.</small></div>)}</div></div></div>;
   return <div className="page-section"><div className="panel-card"><div className="panel-heading"><div><h3>{config.title}</h3><p className="panel-subtitle">Persistent JobTrack workspace data for your account.</p></div></div><div className="form-grid two-cols">{renderForm()}</div><div className="form-actions"><button className="primary-btn" onClick={() => (mode === 'cover-letter' || mode === 'email') ? generateText() : save()}>{mode === 'cover-letter' || mode === 'email' ? 'Generate' : editId ? 'Update' : 'Save'}</button>{editId && <button className="secondary-btn" onClick={() => { setEditId(null); setForm({}); }}>Cancel</button>}{generated && <><button className="secondary-btn" onClick={() => save({ ...form, content: generated }, form.jobTitle || form.emailType)}>Save generated</button><button className="secondary-btn" onClick={copy}>Copy</button><button className="secondary-btn" onClick={download}>Download</button></>}</div>{generated && <textarea className="generated-content" rows="14" value={generated} onChange={(event) => setGenerated(event.target.value)} />}{status && <p className="info-box">{status}</p>}<div className="tool-item-list">{items.map((item) => <div className="tool-item" key={item._id}><div><strong>{item.title}</strong><p>{item.data.content || item.data.description || item.data.message || item.data.skill || item.data.issuer || item.data.technologies || item.data.company || ''}</p></div><div className="mini-actions"><button className="small-btn ghost-btn" onClick={() => edit(item)}>Edit</button><button className="small-btn ghost-btn danger" onClick={() => remove(item)}>Delete</button></div></div>)}</div></div></div>;
@@ -2940,14 +2940,14 @@ function ToolPage({ auth, jobs, resume, mode }) {
 function AssistantPage({ auth }) {
   const [question, setQuestion] = useState('');
   const [answer, setAnswer] = useState('');
-  const ask = async (event) => { event.preventDefault(); const response = await fetch('http://localhost:5001/api/career/assistant', { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${auth.token}` }, body: JSON.stringify({ question }) }); const data = await response.json(); setAnswer(data.answer || data.message || 'No guidance available.'); };
+  const ask = async (event) => { event.preventDefault(); const response = await fetch('/api/career/assistant', { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${auth.token}` }, body: JSON.stringify({ question }) }); const data = await response.json(); setAnswer(data.answer || data.message || 'No guidance available.'); };
   return <div className="page-section"><div className="panel-card assistant-page"><div className="panel-heading"><div><h3>AI Career Assistant</h3><p className="panel-subtitle">Ask about jobs, skills, resumes, interviews, projects, roadmaps, or cover letters.</p></div></div><div className="assistant-prompts">{['What jobs match my skills?', 'What skills should I learn?', 'How should I prepare for this interview?', 'What projects should I build?', 'Help me write a cover letter.'].map((prompt) => <button className="secondary-btn small-btn" key={prompt} onClick={() => setQuestion(prompt)}>{prompt}</button>)}</div><form className="assistant-form" onSubmit={ask}><input value={question} onChange={(event) => setQuestion(event.target.value)} placeholder="Ask a career question" required /><button className="primary-btn">Ask assistant</button></form>{answer && <div className="info-box"><strong>JobTrack guidance</strong><p>{answer}</p></div>}</div></div>;
 }
 
 function PublicProfilePage() {
   const [profile, setProfile] = useState(null);
   const location = useLocation();
-  useEffect(() => { const userId = location.pathname.split('/').filter(Boolean)[1]; if (!userId || userId === 'public') return; fetch(`http://localhost:5001/api/public/profile/${userId}`).then((response) => response.ok ? response.json() : null).then((data) => setProfile(data?.profile || null)).catch(() => setProfile(null)); }, [location.pathname]);
+  useEffect(() => { const userId = location.pathname.split('/').filter(Boolean)[1]; if (!userId || userId === 'public') return; fetch(`/api/public/profile/${userId}`).then((response) => response.ok ? response.json() : null).then((data) => setProfile(data?.profile || null)).catch(() => setProfile(null)); }, [location.pathname]);
   if (!profile) return <div className="public-page"><div className="container"><div className="empty-state">This public profile is unavailable or private.</div></div></div>;
   return <div className="public-page"><div className="container public-profile-page"><div className="panel-card"><div className="profile-hero"><div className="avatar-large">{profile.name?.split(' ').map((part) => part[0]).join('').slice(0, 2).toUpperCase()}</div><div><span className="eyebrow">PUBLIC CAREER PROFILE</span><h1>{profile.name}</h1><p>{profile.about || 'JobTrack professional profile'}</p></div></div><div className="public-profile-grid"><div className="result-block"><h4>Skills</h4><p>{profile.skills?.join(', ') || 'No public skills provided.'}</p></div><div className="result-block"><h4>Projects</h4>{profile.projects?.length ? profile.projects.map((item) => <p key={item._id || item.title}>{item.title || item.data?.title}</p>) : <p>No public projects provided.</p>}</div><div className="result-block"><h4>Experience & Education</h4><p>{profile.experience?.length || 0} experience entries · {profile.education?.length || 0} education entries</p><small>Private applications, deadlines, analytics, and account details are never shown.</small></div></div></div></div></div>;
 }
@@ -2961,14 +2961,14 @@ function ProfilePage({ auth, onUpdateProfile }) {
   useEffect(() => {
     setProfile(auth?.user?.profile || demoUser.profile);
     setPublicProfile(auth?.user?.publicProfile || { enabled: false, about: true, skills: true, projects: true, experience: true, certifications: true, education: true });
-    fetch('http://localhost:5001/api/dashboard/summary', { headers: { Authorization: `Bearer ${auth?.token}` } }).then((response) => response.ok ? response.json() : null).then((data) => { if (data?.data?.readiness) setReadiness(data.data.readiness); }).catch(() => {});
+    fetch('/api/dashboard/summary', { headers: { Authorization: `Bearer ${auth?.token}` } }).then((response) => response.ok ? response.json() : null).then((data) => { if (data?.data?.readiness) setReadiness(data.data.readiness); }).catch(() => {});
   }, [auth?.user?.profile]);
 
   const handleSave = async () => {
     if (!auth?.token) return;
 
     try {
-      const response = await fetch('http://localhost:5001/api/profile', {
+      const response = await fetch('/api/profile', {
         method: 'PUT',
         headers: {
           'Content-Type': 'application/json',
@@ -3034,7 +3034,7 @@ function SettingsPage({ auth, theme, setTheme, onLogout }) {
       return;
     }
     try {
-      const response = await fetch('http://localhost:5001/api/auth/password', {
+      const response = await fetch('/api/auth/password', {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${auth.token}` },
         body: JSON.stringify(passwordForm),
@@ -3114,13 +3114,13 @@ export default function App() {
     const loadSecureData = async () => {
       try {
         const [jobsResponse, bookmarksResponse, resumeResponse] = await Promise.all([
-          fetch('http://localhost:5001/api/jobs', {
+          fetch('/api/jobs', {
             headers: { Authorization: `Bearer ${auth.token}` },
           }),
-          fetch('http://localhost:5001/api/bookmarks', {
+          fetch('/api/bookmarks', {
             headers: { Authorization: `Bearer ${auth.token}` },
           }),
-          fetch('http://localhost:5001/api/resume', {
+          fetch('/api/resume', {
             headers: { Authorization: `Bearer ${auth.token}` },
           }),
         ]);
@@ -3173,7 +3173,7 @@ export default function App() {
 
     const loadCurrentUser = async () => {
       try {
-        const response = await fetch('http://localhost:5001/api/auth/me', {
+        const response = await fetch('/api/auth/me', {
           headers: {
             Authorization: `Bearer ${auth.token}`,
           },
@@ -3213,7 +3213,7 @@ export default function App() {
     setAuth(null);
 
     try {
-      const response = await fetch('http://localhost:5001/api/auth/login', {
+      const response = await fetch('/api/auth/login', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email, password }),
@@ -3233,13 +3233,6 @@ export default function App() {
       localStorage.setItem('jobtrack-auth', JSON.stringify(nextAuth));
       window.location.href = '/dashboard';
     } catch (error) {
-      if (email === demoUser.email && password === 'demo123') {
-        const demoAuth = { user: demoUser, token: 'demo-token' };
-        setAuth(demoAuth);
-        localStorage.setItem('jobtrack-auth', JSON.stringify(demoAuth));
-        window.location.href = '/dashboard';
-        return;
-      }
       setError(error.message || 'Unable to log in.');
     }
   };
@@ -3264,7 +3257,7 @@ export default function App() {
     setAuth(null);
 
     try {
-      const response = await fetch('http://localhost:5001/api/auth/register', {
+      const response = await fetch('/api/auth/register', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ name: form.name, email: form.email, password: form.password }),
@@ -3305,7 +3298,7 @@ export default function App() {
     if (auth?.token) {
       try {
         if (currentBookmark) {
-          const response = await fetch(`http://localhost:5001/api/bookmarks/${currentBookmark.id}`, {
+          const response = await fetch(`/api/bookmarks/${currentBookmark.id}`, {
             method: 'DELETE',
             headers: { Authorization: `Bearer ${auth.token}` },
           });
@@ -3315,7 +3308,7 @@ export default function App() {
           return;
         }
 
-        const response = await fetch('http://localhost:5001/api/bookmarks', {
+        const response = await fetch('/api/bookmarks', {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',
