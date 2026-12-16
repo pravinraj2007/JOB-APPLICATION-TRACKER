@@ -2852,7 +2852,7 @@ function AnalyticsPage({ auth }) {
   const [notice, setNotice] = useState('');
 
   useEffect(() => {
-    fetch('/api/analytics', { headers: { Authorization: \`Bearer \${auth.token}\` } }).then(async (response) => { const payload = await response.json(); if (!response.ok) throw new Error(payload.message || 'Unable to load analytics.'); setData(payload.analytics); }).catch((loadError) => setError(loadError.message));
+    fetch('/api/analytics', { headers: { Authorization: `Bearer ${auth.token}` } }).then(async (response) => { const payload = await response.json(); if (!response.ok) throw new Error(payload.message || 'Unable to load analytics.'); setData(payload.analytics); }).catch((loadError) => setError(loadError.message));
   }, [auth?.token]);
 
   const reminders = useMemo(() => {
@@ -2861,9 +2861,9 @@ function AnalyticsPage({ auth }) {
     const items = data.applications.flatMap((job) => {
       const events = [];
       const terminal = ['Rejected', 'Accepted', 'Withdrawn'].includes(job.status);
-      if (job.deadline && !terminal) events.push({ id: \`\${job._id}-deadline\`, kind: 'Application deadline', date: job.deadline, time: '', title: job.title, company: job.company });
-      if (job.interviewDate && job.interviewStatus !== 'Completed') events.push({ id: \`\${job._id}-interview\`, kind: 'Interview', date: job.interviewDate, time: job.interviewTime || '', title: job.title, company: job.company });
-      if (job.followUpDate && !job.followUpCompleted) events.push({ id: \`\${job._id}-followup\`, kind: 'Follow-up', date: job.followUpDate, time: '', title: job.title, company: job.company });
+      if (job.deadline && !terminal) events.push({ id: `${job._id}-deadline`, kind: 'Application deadline', date: job.deadline, time: '', title: job.title, company: job.company });
+      if (job.interviewDate && job.interviewStatus !== 'Completed') events.push({ id: `${job._id}-interview`, kind: 'Interview', date: job.interviewDate, time: job.interviewTime || '', title: job.title, company: job.company });
+      if (job.followUpDate && !job.followUpCompleted) events.push({ id: `${job._id}-followup`, kind: 'Follow-up', date: job.followUpDate, time: '', title: job.title, company: job.company });
       return events;
     });
     return items.map((item) => ({ ...item, bucket: item.date < today ? 'Overdue' : item.date === today ? 'Today' : 'Upcoming' }))
@@ -2884,7 +2884,7 @@ function AnalyticsPage({ auth }) {
 
   const csvValue = (value) => {
     const text = value == null ? '' : String(value);
-    return \`"\${text.replace(/"/g, '""')}"\`;
+    return `"${text.replace(/"/g, '""')}"`;
   };
 
   const exportCsv = () => {
@@ -2897,23 +2897,23 @@ function AnalyticsPage({ auth }) {
     ];
     const rows = [columns.map(([label]) => csvValue(label)).join(',')];
     (data?.applications || []).forEach((job) => rows.push(columns.map(([, key]) => csvValue(job[key])).join(',')));
-    downloadFile('jobtrack-applications.csv', '\\uFEFF' + rows.join('\\r\\n'), 'text/csv;charset=utf-8');
+    downloadFile('jobtrack-applications.csv', '\uFEFF' + rows.join('\r\n'), 'text/csv;charset=utf-8');
     setNotice('Your application report has been exported as CSV.');
   };
 
-  const icsEscape = (value) => String(value || '').replace(/\\\\/g, '\\\\\\\\').replace(/;/g, '\\\\;').replace(/,/g, '\\\\,').replace(/\\r?\\n/g, '\\\\n');
+  const icsEscape = (value) => String(value || '').replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\r?\n/g, '\\n');
   const exportCalendar = () => {
-    const now = new Date().toISOString().replace(/[-:]/g, '').replace(/\\.\\d{3}/, '');
+    const now = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
     const events = reminders.filter((item) => item.bucket !== 'Overdue').map((item) => {
       const start = item.date.replace(/-/g, '');
-      const next = new Date(\`\${item.date}T00:00:00Z\`);
+      const next = new Date(`${item.date}T00:00:00Z`);
       next.setUTCDate(next.getUTCDate() + 1);
       const end = next.toISOString().slice(0, 10).replace(/-/g, '');
-      const summary = \`\${item.kind}: \${item.title} at \${item.company}\`;
-      const description = item.time ? \`Time: \${item.time}\` : 'Reminder from JobTrack';
-      return ['BEGIN:VEVENT', \`UID:\${icsEscape(item.id)}@jobtrack\`, \`DTSTAMP:\${now}\`, \`DTSTART;VALUE=DATE:\${start}\`, \`DTEND;VALUE=DATE:\${end}\`, \`SUMMARY:\${icsEscape(summary)}\`, \`DESCRIPTION:\${icsEscape(description)}\`, 'END:VEVENT'].join('\\r\\n');
+      const summary = `${item.kind}: ${item.title} at ${item.company}`;
+      const description = item.time ? `Time: ${item.time}` : 'Reminder from JobTrack';
+      return ['BEGIN:VEVENT', `UID:${icsEscape(item.id)}@jobtrack`, `DTSTAMP:${now}`, `DTSTART;VALUE=DATE:${start}`, `DTEND;VALUE=DATE:${end}`, `SUMMARY:${icsEscape(summary)}`, `DESCRIPTION:${icsEscape(description)}`, 'END:VEVENT'].join('\r\n');
     });
-    const calendar = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//JobTrack//Application Reminders//EN', 'CALSCALE:GREGORIAN', ...events, 'END:VCALENDAR'].join('\\r\\n');
+    const calendar = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//JobTrack//Application Reminders//EN', 'CALSCALE:GREGORIAN', ...events, 'END:VCALENDAR'].join('\r\n');
     downloadFile('jobtrack-reminders.ics', calendar, 'text/calendar;charset=utf-8');
     setNotice(events.length ? 'Your upcoming reminders have been exported to your calendar file.' : 'There are no upcoming reminders to export.');
   };
@@ -2934,8 +2934,8 @@ function AnalyticsPage({ auth }) {
       setNotice('You have no interviews, follow-ups, or application deadlines due today.');
       return;
     }
-    dueToday.forEach((item) => new Notification(\`JobTrack: \${item.kind}\`, { body: \`\${item.title} at \${item.company}\${item.time ? \` • \${item.time}\` : ''}\` }));
-    setNotice(\`Displayed \${dueToday.length} reminder alert\${dueToday.length === 1 ? '' : 's'} for today.\`);
+    dueToday.forEach((item) => new Notification(`JobTrack: ${item.kind}`, { body: `${item.title} at ${item.company}${item.time ? ` • ${item.time}` : ''}` }));
+    setNotice(`Displayed ${dueToday.length} reminder alert${dueToday.length === 1 ? '' : 's'} for today.`);
   };
 
   if (error) return <div className="page-section"><div className="panel-card error-box">{error}</div></div>;
@@ -2943,7 +2943,7 @@ function AnalyticsPage({ auth }) {
   const chartData = Object.entries(data.statusCounts).map(([name, value]) => ({ name, value }));
   const totals = [['Total applications', data.totals.total], ['Saved', data.totals.saved], ['Applied', data.totals.applied], ['Shortlisted', data.totals.shortlisted], ['Interviews', data.totals.interviews], ['Offers', data.totals.offers], ['Rejected', data.totals.rejected]];
   const reminderGroups = ['Overdue', 'Today', 'Upcoming'];
-  return <div className="page-section analytics-page"><div className="dashboard-heading"><div><span className="eyebrow">APPLICATION INTELLIGENCE</span><h2>Analytics</h2><p className="panel-subtitle">Real counts from your saved jobs, applications, interviews, and outcomes.</p></div><div className="resume-header-actions"><button className="secondary-btn" type="button" onClick={exportCsv}>Export CSV report</button><button className="secondary-btn" type="button" onClick={exportCalendar}>Export calendar (.ics)</button><Link to="/jobs" className="primary-btn">Manage applications</Link></div></div>{notice && <p className="info-box" role="status">{notice}</p>}<div className="stats-grid">{totals.map(([label, value]) => <div className="metric-card" key={label}><span>{label}</span><strong>{value}</strong></div>)}</div><div className="charts-grid"><div className="panel-card large-panel"><div className="panel-heading"><h3>Application funnel</h3></div><ResponsiveContainer width="100%" height={300}><BarChart data={chartData}><CartesianGrid strokeDasharray="3 3" /><XAxis dataKey="name" /><YAxis allowDecimals={false} /><Tooltip /><Bar dataKey="value" fill="#4f46e5" radius={[8, 8, 0, 0]} /></BarChart></ResponsiveContainer></div><div className="panel-card large-panel"><div className="panel-heading"><h3>Pipeline timeline</h3></div><div className="analytics-timeline">{data.applications.slice(0, 8).map((job) => <div className="timeline-item" key={job._id}><span className="timeline-dot" /><div><strong>{job.title}</strong><span>{job.company}</span><small>{(job.statusHistory || [{ status: job.status }]).map((entry) => entry.status).join(' → ')}</small></div><time>{job.status || 'Saved'}</time></div>)}</div>{!data.applications.length && <div className="empty-state">Add an application to see its status timeline.</div>}</div></div><div className="panel-card"><div className="panel-heading"><div><h3>Smart reminders</h3><p className="panel-subtitle">Application deadlines, interviews, and follow-ups from your saved applications.</p></div><button className="secondary-btn" type="button" onClick={showTodayAlerts}>Show today's browser alerts</button></div><div className="deadline-columns">{reminderGroups.map((label) => { const items = reminders.filter((item) => item.bucket === label); return <div className="deadline-group" key={label}><h4>{label} <span>{items.length}</span></h4>{items.length ? items.map((item) => <div className="list-row" key={item.id}><div><strong>{item.kind}: {item.title}</strong><span>{item.company}</span><small>{item.date}{item.time ? \` · \${item.time}\` : ''}</small></div></div>) : <p className="muted-copy">None</p>}</div>; })}</div>{!reminders.length && <div className="empty-state">Add a deadline, interview date, or follow-up date in Jobs to see reminders here.</div>}</div></div>;
+  return <div className="page-section analytics-page"><div className="dashboard-heading"><div><span className="eyebrow">APPLICATION INTELLIGENCE</span><h2>Analytics</h2><p className="panel-subtitle">Real counts from your saved jobs, applications, interviews, and outcomes.</p></div><div className="resume-header-actions"><button className="secondary-btn" type="button" onClick={exportCsv}>Export CSV report</button><button className="secondary-btn" type="button" onClick={exportCalendar}>Export calendar (.ics)</button><Link to="/jobs" className="primary-btn">Manage applications</Link></div></div>{notice && <p className="info-box" role="status">{notice}</p>}<div className="stats-grid">{totals.map(([label, value]) => <div className="metric-card" key={label}><span>{label}</span><strong>{value}</strong></div>)}</div><div className="charts-grid"><div className="panel-card large-panel"><div className="panel-heading"><h3>Application funnel</h3></div><ResponsiveContainer width="100%" height={300}><BarChart data={chartData}><CartesianGrid strokeDasharray="3 3" /><XAxis dataKey="name" /><YAxis allowDecimals={false} /><Tooltip /><Bar dataKey="value" fill="#4f46e5" radius={[8, 8, 0, 0]} /></BarChart></ResponsiveContainer></div><div className="panel-card large-panel"><div className="panel-heading"><h3>Pipeline timeline</h3></div><div className="analytics-timeline">{data.applications.slice(0, 8).map((job) => <div className="timeline-item" key={job._id}><span className="timeline-dot" /><div><strong>{job.title}</strong><span>{job.company}</span><small>{(job.statusHistory || [{ status: job.status }]).map((entry) => entry.status).join(' → ')}</small></div><time>{job.status || 'Saved'}</time></div>)}</div>{!data.applications.length && <div className="empty-state">Add an application to see its status timeline.</div>}</div></div><div className="panel-card"><div className="panel-heading"><div><h3>Smart reminders</h3><p className="panel-subtitle">Application deadlines, interviews, and follow-ups from your saved applications.</p></div><button className="secondary-btn" type="button" onClick={showTodayAlerts}>Show today's browser alerts</button></div><div className="deadline-columns">{reminderGroups.map((label) => { const items = reminders.filter((item) => item.bucket === label); return <div className="deadline-group" key={label}><h4>{label} <span>{items.length}</span></h4>{items.length ? items.map((item) => <div className="list-row" key={item.id}><div><strong>{item.kind}: {item.title}</strong><span>{item.company}</span><small>{item.date}{item.time ? ` · ${item.time}` : ''}</small></div></div>) : <p className="muted-copy">None</p>}</div>; })}</div>{!reminders.length && <div className="empty-state">Add a deadline, interview date, or follow-up date in Jobs to see reminders here.</div>}</div></div>;
 }
 
 function CareerRoadmapPage({ auth }) {
