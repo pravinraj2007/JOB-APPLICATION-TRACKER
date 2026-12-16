@@ -14,7 +14,7 @@ A full-stack career workspace for tracking job applications, building resumes, r
 
 **React · Vite · Express · Node.js · MongoDB**
 
-[Getting started](#-getting-started) · [Features](#-features) · [Contributing](CONTRIBUTING.md) · [Report a bug](https://github.com/pravinraj2007/JOB-APPLICATION-TRACKER/issues/new?template=bug_report.yml)
+[🌐 Live API](https://job-application-tracker-3-f96p.onrender.com/) · [Getting started](#-getting-started) · [Features](#-features) · [Contributing](CONTRIBUTING.md) · [Report a bug](https://github.com/pravinraj2007/JOB-APPLICATION-TRACKER/issues/new?template=bug_report.yml)
 
 </div>
 
@@ -177,13 +177,17 @@ Run these from `New folder/`:
 | `npm run build` | Build the frontend for production. |
 | `npm start` | Start the backend server. |
 
-## 🖼️ Screenshots and demo
+## 🌐 Live deployment
 
-A hosted demo and verified application screenshots are not published in this repository yet. This section will be updated when a working deployment and real screenshots are available. We prefer real product captures over mockups presented as live functionality.
+The JobTrack backend API is deployed on Render and responds at:
+
+**[Open JobTrack Live API](https://job-application-tracker-3-f96p.onrender.com/)**
+
+The URL currently confirms that the backend service is running. It is an API endpoint, not yet a verified hosted React frontend demo. The frontend demo link and real application screenshots will be added here once the frontend is deployed and tested.
 
 ## 🛣️ Roadmap
 
-- [ ] Publish a working hosted demo
+- [x] Deploy the backend API on Render\n- [ ] Deploy and verify the hosted React frontend demo
 - [ ] Add real screenshots for the dashboard and main workflows
 - [ ] Expand automated tests for frontend and backend
 - [ ] Add deployment guides and production configuration checks
