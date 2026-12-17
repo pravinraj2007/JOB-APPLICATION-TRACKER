@@ -128,7 +128,7 @@
     "loose-envify": "^1.4.0",
     "lucide-react": "^0.469.0",
     "math-intrinsics": "^1.1.0",
-    "media-typer": "^0.3.0",
+    "media-typer": "^2.0.0",
     "memory-pager": "^1.5.0",
     "merge-descriptors": "^1.0.3",
     "methods": "^1.1.2",
