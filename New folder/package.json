@@ -106,7 +106,7 @@
     "iobuffer": "^5.4.0",
     "ipaddr.js": "^1.9.1",
     "is-fullwidth-code-point": "^3.0.0",
-    "isarray": "^0.0.1",
+    "isarray": "^2.0.5",
     "jobtrack-client": "^1.0.0",
     "jobtrack-server": "^1.0.0",
     "js-tokens": "^4.0.0",
